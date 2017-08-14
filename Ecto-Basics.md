@@ -661,7 +661,7 @@ We've now covered creating (`insert`), reading (`get`, `get_by`, `where`) and up
 Similar to updating, we must first fetch a record from the database and then call `Friends.Repo.delete` to delete that record:
 
 ```elixir
-person = Friends.Repo(Friends.Person, 1)
+person = Friends.Repo.get(Friends.Person, 1)
 Friends.Repo.delete(person)
 {:ok,
  %Friends.Person{__meta__: #Ecto.Schema.Metadata<:deleted>, age: 29,
