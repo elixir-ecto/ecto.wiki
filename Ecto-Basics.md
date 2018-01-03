@@ -49,8 +49,8 @@ In this same file, we'll need to add `postgrex` to our applications list:
 
 ```elixir
 def application do
-  [applications: [:logger, :postgrex],
-   mod: {Friends, []}]
+   extra_applications: [:logger, :postgrex],
+   mod: {Friends, []}
 end
 ```
 
@@ -88,7 +88,7 @@ end
 
 This module is what we'll be using to query our database shortly. It uses the `Ecto.Repo` module, and the `otp_app` tells Ecto which Elixir application it can look for database configuration in. In this case, we've told it's the `:friends` application where Ecto can find that configuration and so Ecto will use the configuration that we set up in `config/config.exs`.
 
-The final piece of configuration is to setup the `Friends.Repo` as a worker within the application's supervision tree, which we can do in `lib/friends.ex`, inside the `start/2` function:
+The final piece of configuration is to setup the `Friends.Repo` as a worker within the application's supervision tree, which we can do in `lib/friends/application.ex`, inside the `start/2` function:
 
 ```elixir
 def start(_type, _args) do
