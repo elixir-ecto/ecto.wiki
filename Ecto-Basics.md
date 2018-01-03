@@ -32,7 +32,7 @@ To add Ecto to this application, there are a few steps that we need to take. The
 defp deps do
   [
     {:ecto, "2.0.1"},
-    {:postgrex, "0.11.1"}
+    {:postgrex, "0.11.2"}
   ]
 end
 ```
